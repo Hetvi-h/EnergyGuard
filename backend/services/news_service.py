@@ -9,6 +9,7 @@ Relevance scoring uses actual token intersection with a keyword config.
 import asyncio
 import hashlib
 import logging
+import random
 from datetime import datetime, timezone, timedelta
 from typing import Optional
 import feedparser
@@ -321,14 +322,22 @@ def _run_nlp(title: str, description: str) -> dict:
 
 # ── Single-feed fetcher ───────────────────────────────────────────────────────
 
+_failure_counts: dict[str, int] = {}
+
 async def _fetch_single_feed(
     client: httpx.AsyncClient, feed_config: dict
 ) -> list[dict]:
     """Fetch and parse one RSS feed, returning a list of article dicts."""
+    domain = feed_config.get("domain", "")
+    if _failure_counts.get(domain, 0) >= 3:
+        logger.warning("Skipping feed %s due to 3 consecutive failures", feed_config["url"])
+        return []
+
     articles = []
     try:
         resp = await client.get(feed_config["url"], timeout=15.0)
         resp.raise_for_status()
+        _failure_counts[domain] = 0
         parsed = feedparser.parse(resp.text)
         for entry in parsed.entries:
             title = _strip_html(getattr(entry, "title", "") or "")
@@ -358,6 +367,7 @@ async def _fetch_single_feed(
                 }
             )
     except Exception as exc:
+        _failure_counts[domain] = _failure_counts.get(domain, 0) + 1
         logger.error("Failed to fetch feed %s: %s", feed_config["url"], exc)
     return articles
 
@@ -381,15 +391,18 @@ def _upsert_articles(articles: list[dict]) -> int:
 
 async def fetch_all_feeds() -> list[dict]:
     """
-    Fetch all RSS feeds concurrently. Store results in Supabase.
+    Fetch all RSS feeds sequentially with delay. Store results in Supabase.
     Returns the combined list of articles.
     """
     async with httpx.AsyncClient(
-        headers={"User-Agent": "EnergyGuard-India/1.0 (+https://energyguard.in)"},
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"},
         follow_redirects=True,
     ) as client:
-        tasks = [_fetch_single_feed(client, feed) for feed in RSS_FEEDS]
-        results = await asyncio.gather(*tasks, return_exceptions=False)
+        results = []
+        for feed in RSS_FEEDS:
+            res = await _fetch_single_feed(client, feed)
+            results.append(res)
+            await asyncio.sleep(random.uniform(2.0, 3.0))
 
     all_articles: list[dict] = []
     seen_urls: set[str] = set()
