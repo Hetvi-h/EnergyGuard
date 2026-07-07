@@ -1,0 +1,1 @@
+# EnergyGuard backend scripts package
