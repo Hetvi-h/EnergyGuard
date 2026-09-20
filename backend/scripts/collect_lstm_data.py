@@ -146,7 +146,7 @@ def download_npp_monthly(year: int, month: int) -> list[dict] | None:
     """Download one month's NPP XLS. Returns list of records or None on failure."""
     url = NPP_URL_PATTERN.format(year=year, month=month)
     try:
-        with httpx.Client(timeout=30, follow_redirects=True, verify=False) as client:
+        with httpx.Client(timeout=30, follow_redirects=True) as client:
             resp = client.get(url)
             resp.raise_for_status()
         records = _parse_npp_xls(resp.content, year, month)
@@ -196,7 +196,7 @@ def download_cea_daily(target_date: date) -> list[dict] | None:
     """
     url = f"https://cea.nic.in/api/daily_generation/{target_date.isoformat()}"
     try:
-        with httpx.Client(timeout=15, follow_redirects=True, verify=False) as client:
+        with httpx.Client(timeout=15, follow_redirects=True) as client:
             resp = client.get(url)
             resp.raise_for_status()
             return resp.json()

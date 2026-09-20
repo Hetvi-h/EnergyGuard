@@ -16,6 +16,11 @@ import pandas as pd
 from dotenv import load_dotenv
 from supabase import create_client
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
+
 # Load .env from backend/ directory
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"))
 
@@ -64,14 +69,35 @@ def clean(row: dict) -> dict:
     return {k: _to_none(v) for k, v in row.items()}
 
 
-def upsert_chunks(table: str, records: list, chunk_size: int, conflict_col: str) -> int:
-    total = 0
-    for i in range(0, len(records), chunk_size):
+def upsert_chunks(table: str, records: list, chunk_size: int, conflict_col: str) -> dict:
+    attempted = len(records)
+    inserted = 0
+    failed = 0
+    errors = []
+
+    for batch_idx, i in enumerate(range(0, len(records), chunk_size), start=1):
         chunk = records[i : i + chunk_size]
-        sb.table(table).upsert(chunk, on_conflict=conflict_col).execute()
-        total += len(chunk)
-        print(f"  [{table}] {total}/{len(records)} upserted …")
-    return total
+        try:
+            sb.table(table).upsert(chunk, on_conflict=conflict_col).execute()
+            inserted += len(chunk)
+            print(f"  [{table}] Batch {batch_idx} ({inserted}/{attempted}) upserted …")
+        except Exception as e:
+            failed += len(chunk)
+            err_msg = str(e)
+            print(f"  [ERROR] [{table}] Batch {batch_idx} (rows {i} to {i + len(chunk) - 1}) FAILED: {err_msg}")
+            errors.append({
+                "batch": batch_idx,
+                "range": f"{i}-{i + len(chunk) - 1}",
+                "count": len(chunk),
+                "error": err_msg
+            })
+
+    return {
+        "attempted": attempted,
+        "inserted": inserted,
+        "failed": failed,
+        "errors": errors
+    }
 
 
 # ── Plant registry ─────────────────────────────────────────────────────────────
@@ -109,8 +135,8 @@ if "commissioning_year" in df.columns:
     df["commissioning_year"] = pd.to_numeric(df["commissioning_year"], errors="coerce").astype("Int64")
 
 plant_records = [clean(r) for r in df.to_dict(orient="records")]
-total_plants = upsert_chunks("plant_registry", plant_records, 500, "plant_id")
-print(f"\n  ✅  {total_plants} plants upserted\n")
+plant_stats = upsert_chunks("plant_registry", plant_records, 500, "plant_id")
+print(f"\n  [SUCCESS] {plant_stats['inserted']} plants upserted ({plant_stats['failed']} failed)\n")
 
 
 # ── Fraud cases ────────────────────────────────────────────────────────────────
@@ -142,11 +168,27 @@ for col in ["penalty_amount_inr", "year"]:
         fdf[col] = pd.to_numeric(fdf[col], errors="coerce").astype("Int64")
 
 fraud_records = [clean(r) for r in fdf.to_dict(orient="records")]
-total_cases = upsert_chunks("fraud_cases", fraud_records, 100, "case_id")
-print(f"\n  ✅  {total_cases} cases upserted\n")
+fraud_stats = upsert_chunks("fraud_cases", fraud_records, 100, "case_id")
+print(f"\n  [SUCCESS] {fraud_stats['inserted']} cases upserted ({fraud_stats['failed']} failed)\n")
 
 
 print(f"{'='*60}")
-print(f"  🎉  Registry load complete!")
-print(f"      {total_plants} plants  |  {total_cases} fraud cases")
+print(f"  [COMPLETE] Registry load complete!")
+print(f"  Plant Registry:")
+print(f"    - Attempted: {plant_stats['attempted']}")
+print(f"    - Successfully inserted/upserted: {plant_stats['inserted']}")
+print(f"    - Failed: {plant_stats['failed']}")
+if plant_stats['errors']:
+    print("    - Failure details:")
+    for err in plant_stats['errors']:
+        print(f"      * Batch {err['batch']} (rows {err['range']}): {err['error']}")
+
+print(f"\n  Fraud Cases:")
+print(f"    - Attempted: {fraud_stats['attempted']}")
+print(f"    - Successfully inserted/upserted: {fraud_stats['inserted']}")
+print(f"    - Failed: {fraud_stats['failed']}")
+if fraud_stats['errors']:
+    print("    - Failure details:")
+    for err in fraud_stats['errors']:
+        print(f"      * Batch {err['batch']} (rows {err['range']}): {err['error']}")
 print(f"{'='*60}\n")

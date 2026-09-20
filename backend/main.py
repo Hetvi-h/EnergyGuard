@@ -10,8 +10,23 @@ Responsibilities:
 import asyncio
 import logging
 import os
+import sys
 from datetime import datetime, timedelta, timezone
 from contextlib import asynccontextmanager
+
+# --- STARTUP ENVIRONMENT CHECK ---
+current_exe = sys.executable.lower()
+print(f"Startup check: Active Python executable is {sys.executable}")
+if "venv" not in current_exe and ".venv" not in current_exe:
+    print("\n" + "="*70)
+    print("FATAL ERROR: Wrong Python Environment!")
+    print(f"You are running EnergyGuard using: {sys.executable}")
+    print("This will cause numpy/pandas binary incompatibilities and other dependency issues.")
+    print("Please use the 'start_backend.bat' script at the project root, or explicitly run:")
+    print("    backend\\venv\\Scripts\\python.exe -m uvicorn main:app --reload")
+    print("="*70 + "\n")
+    sys.exit(1)
+# ---------------------------------
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -21,10 +36,15 @@ from dotenv import load_dotenv
 from routers.news import router as news_router
 from routers.forensics import router as forensics_router
 from routers.monitor import router as monitor_router
+from routers.investigation import router as investigation_router
+from routers.audit import router as audit_router, log_audit_event
+from middleware.rate_limiter import RateLimiterMiddleware
 from services.news_service import fetch_all_feeds
 from db.supabase_client import get_supabase
 
-load_dotenv()
+from pathlib import Path
+env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(dotenv_path=env_path)
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -178,6 +198,10 @@ async def lifespan(app: FastAPI):
     """Startup: schedule RSS jobs. Shutdown: stop scheduler."""
     logger.info("EnergyGuard India backend starting up…")
 
+    from routers.forensics import _load_plant_cache, _compute_all_plant_scores_fast
+    asyncio.create_task(asyncio.to_thread(_load_plant_cache))
+    asyncio.create_task(asyncio.to_thread(_compute_all_plant_scores_fast))
+
     # Schedule auto-refresh every 30 minutes
     scheduler.add_job(
         _scheduled_refresh,
@@ -248,22 +272,25 @@ app = FastAPI(
 # ── CORS ──────────────────────────────────────────────────────────────────────
 raw_origins = os.getenv(
     "ALLOWED_ORIGINS",
-    "http://localhost:3000,http://localhost:3001",
+    "http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001,http://localhost:8000,http://127.0.0.1:8000",
 )
 allowed_origins = [o.strip() for o in raw_origins.split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=allowed_origins,
+    allow_origins=allowed_origins if allowed_origins else ["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(RateLimiterMiddleware, max_requests=120, window_seconds=60)
 
 # ── Routers ───────────────────────────────────────────────────────────────────
 app.include_router(news_router)
 app.include_router(forensics_router)
 app.include_router(monitor_router)
+app.include_router(investigation_router)
+app.include_router(audit_router)
 
 
 @app.get("/health")

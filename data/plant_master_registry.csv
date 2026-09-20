@@ -4553,3 +4553,33 @@ EG_04551,NPKSP} Adani,Solar,50.0,14.011,78.439,,,,,,,operating,Wiki-Solar,,WRI,
 EG_04552,NPKSP} Azure O,Solar,200.0,14.024,78.446,,,,,,,operating,Wiki-Solar,,WRI,
 EG_04553,NPKSP} Greenko,Solar,500.0,14.101,78.463,,,,,,,operating,Wiki-Solar,,WRI,
 EG_04554,NURANANG,Hydro,6.0,27.5882,91.981,,,,,,1997.0,operating,WRI,,WRI,
+EG_04555,Dondaicha Solar Park,Solar,15.0,,,Maharashtra,,,Maharashtra State Electricity Transmission Co. Ltd. (MSETCL) / MAHAGENCO,,2022.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04556,Kasol SHEP,Small Hydro,5.0,,,Himachal Pradesh,,,"Beena Butail, Dinesh Butail (transferred to M/s Aptsgreen Power Private Limited)",,2026.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04557,Grahan Kasol SHEP,Small Hydro,5.0,,,Himachal Pradesh,,,"Beena Butail, Dinesh Butail (transferred to M/s Aptsgreen Power Private Limited)",,2026.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04558,Tissa Project,Small Hydro,5.0,,,Himachal Pradesh,,,Tissa Hydro Power,,2025.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04559,Taxus 5 MW Solar PV Project,Solar,5.0,,,Gujarat,,,Taxus Infrastructure & Power Projects Pvt. Ltd.,,2015.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04560,Amreli Power Projects Ltd,Biomass,15.0,,,Gujarat,,,Abellon Clean Energy Ltd. (Holding Company),,2020.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04561,Bhavnagar Biomass Power Projects Pvt. Ltd.,Biomass,15.0,,,Gujarat,,,Abellon Clean Energy Ltd. (Holding Company),,2020.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04562,Junagadh Power Projects Pvt. Ltd.,Biomass,15.0,,,Gujarat,,,Abellon Clean Energy Ltd. (Holding Company),,2020.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04563,Harallu Village Solar Power Plant,Solar,15.0,,,Karnataka,,,Private Developer (Under 1-3 MW Farmers Scheme),,2018.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04564,Sharada Doddi Solar Project,Solar,15.0,,,Karnataka,,,Smt. Sharada Doddi (Under Farmer's Scheme),,2019.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04565,Atria Power Project (Ganalu),Small Hydro,24.75,,,Karnataka,,,Atria Power,,2017.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04566,BGPPL Ballarpur Unit Captive Power Plant,Biomass,67.5,,,Maharashtra,,,Bilt Graphic Paper Products Ltd (BGPPL),,2021.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04567,Solaire Surya Urja Solar Project (Bhadla Phase-II Plot 8),Solar,15.0,,,Rajasthan,,,Solaire Surya Urja Private Limited,,2021.0,Operating,unknown,https://en.wikipedia.org/wiki/Bhadla_Solar_Park,fraud_case_verified_addition,1.0
+EG_04568,Solaire Surya Urja Solar Project (Bhadla Phase-II Plot 10),Solar,15.0,,,Rajasthan,,,Solaire Surya Urja Private Limited,,2021.0,Operating,unknown,https://en.wikipedia.org/wiki/Bhadla_Solar_Park,fraud_case_verified_addition,1.0
+EG_04569,Iruttukanam Stage 1 Small Hydro Electric Project,Small Hydro,15.0,,,Kerala,,,Viyyat Power Pvt. Ltd.,,2014.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04570,Century Textiles Captive Co-Generation Plant (ENMAS Black Liquor Boiler),Biomass,21.0,,,Uttarakhand,,,Century Textiles and Industries Ltd.,,2017.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04571,Rora Khadd Hydroelectric Project,Small Hydro,5.0,,,Himachal Pradesh,,,Private Developer,,2015.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04572,Kagneri Mini Hydel Project,Small Hydro,19.0,,,Karnataka,,,Maruthi Power Gen (India) Limited,,2013.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04573,Kanchanakumari Mini Hydel Project,Small Hydro,19.0,,,Karnataka,,,Maruthi Power Gen (India) Limited,,2013.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04574,Perla Mini Hydel Project,Small Hydro,5.0,,,Karnataka,,,Greenko,,2014.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04575,Shemburi Mini Hydel Project,Small Hydro,5.0,,,Karnataka,,,Greenko,,2014.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04576,Mouneswar Small Hydel Project,Small Hydro,5.0,,,Karnataka,,,Lakshmi Jalavidyut Limited (Penna Cements / Pioneer Genco subsidiary),,2013.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04577,Basavanna Hydro Project,Small Hydro,5.0,,,Karnataka,,,Krishna Hydro Energy Limited (Penna Cements / Pioneer Genco subsidiary),,2013.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04578,G.R. Enterprises 1 MW Solar PV Project,Solar,1.0,,,Himachal Pradesh,,,M/s G.R. Enterprises,,2018.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04579,DTC Depot Solar Installations (3 sites),Solar,15.0,,,Delhi,,,Delhi Transport Corporation / DSIIDC,,2022.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04580,Arinsun Clean Energy (Rewa Solar Park),Solar,15.0,,,Madhya Pradesh,,,Arinsun Clean Energy Pvt. Ltd.,,2018.0,Operating,unknown,https://en.wikipedia.org/wiki/Rewa_Ultra_Mega_Solar,fraud_case_verified_addition,1.0
+EG_04581,Mahindra Renewables (Rewa Solar Park),Solar,15.0,,,Madhya Pradesh,,,Mahindra Renewables Pvt. Ltd.,,2018.0,Operating,unknown,https://en.wikipedia.org/wiki/Rewa_Ultra_Mega_Solar,fraud_case_verified_addition,1.0
+EG_04582,Athena Jaipur Solar Power (Rewa Solar Park),Solar,15.0,,,Madhya Pradesh,,,Athena Jaipur Solar Power Pvt. Ltd.,,2018.0,Operating,unknown,https://en.wikipedia.org/wiki/Rewa_Ultra_Mega_Solar,fraud_case_verified_addition,1.0
+EG_04583,Azure Power Forty Three 600MW Solar Project,Solar,600.0,,,Rajasthan,,,Azure Power Forty Three Pvt. Ltd. (Azure Power Global subsidiary SPV),,2022.0,Operating,unknown,,fraud_case_verified_addition,1.0
+EG_04584,Dhule Solar Park (Sakri) / Sai Guru Mega Solar Park,Solar,500.0,,,Maharashtra,Dhule,,Pragat Akshay Urja Ltd. / Sai Guru Mega Solar Park Pvt. Ltd.,,2025.0,Claimed - Never Physically Built (Non-existent),unknown,https://www.gem.wiki/Dhule_solar_farm,fraud_case_verified_addition,1.0

@@ -57,3 +57,18 @@ async def get_stats():
     """Returns article counts broken down by energy type, sentiment and state."""
     stats = get_stats_from_db()
     return stats
+
+from typing import Optional
+from services.news_service import search_google_news
+
+@router.get("/search")
+async def search_news(q: str, cin: Optional[str] = None, time_range: Optional[str] = "all"):
+    """
+    Search Google News for a specific plant by Name and/or CIN, with a time range limit.
+    """
+    try:
+        articles = await search_google_news(q, cin, time_range)
+        return {"articles": articles, "count": len(articles)}
+    except Exception as exc:
+        logger.error("Search news failed: %s", exc)
+        raise HTTPException(status_code=503, detail=str(exc))

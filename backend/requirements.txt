@@ -20,3 +20,8 @@ xlrd>=2.0.1
 xgboost>=2.0.0
 shap>=0.45.0
 scikit-learn>=1.4.0
+numpy<2
+torch>=2.0.0
+scipy>=1.11.0
+python-multipart>=0.0.9
+

@@ -1,0 +1,26 @@
+{
+  "PV_kWp": 5.4,
+  "modules": "12 x 450 W monocrystalline",
+  "inverter": "Deye/Sunsynk-class 5 kW hybrid, single-phase",
+  "battery": "51.2 V 300 Ah LiFePO4, 15.36 kWh nominal",
+  "installed_cost_PHP": 415832,
+  "cost_breakdown_PHP": {
+    "battery": 150000,
+    "inverter": 62000,
+    "modules": 60000,
+    "mounting_protection_cabling": 43832,
+    "labor": 100000
+  },
+  "tariff_PHP_per_kWh": 12.7,
+  "grid_emission_factor_kgCO2_per_kWh": 0.6032,
+  "annual": {
+    "pv_generation_kWh": 6299,
+    "consumption_kWh": 5758,
+    "grid_import_kWh": 520,
+    "specific_yield_kWh_kWp": 1166,
+    "capacity_factor_pct": 13.3,
+    "performance_ratio": 0.67,
+    "direct_self_consumption_pct": 41.5,
+    "solar_fraction_pct": 91.0
+  }
+}

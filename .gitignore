@@ -9,3 +9,6 @@ __pycache__/
 *.log
 .next/
 node_modules/
+
+backend/ml/isolation_forest_ensemble.pkl
+data/raw/time_series_60min_singleindex.csv

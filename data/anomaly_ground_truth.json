@@ -1,0 +1,82 @@
+[
+  {
+    "plant_id": "EG_00002",
+    "plant_name": "Haridwar I solar farm",
+    "fuel_type": "Solar",
+    "anomaly_type": "dsm_smoothing",
+    "start_date": "2024-03-01",
+    "end_date": "2024-05-15",
+    "description": "Solar: variance drops to ~1.4% CV (vs normal ~13.7%)",
+    "should_flag": true
+  },
+  {
+    "plant_id": "EG_00034",
+    "plant_name": "Guramkonda solar farm",
+    "fuel_type": "Solar",
+    "anomaly_type": "step_jump",
+    "start_date": "2024-06-01",
+    "end_date": "2024-08-15",
+    "description": "Solar: output jumps +50% above seasonal baseline",
+    "should_flag": true
+  },
+  {
+    "plant_id": "EG_03422",
+    "plant_name": "Taralkatti wind farm",
+    "fuel_type": "Wind",
+    "anomaly_type": "dsm_smoothing",
+    "start_date": "2024-04-01",
+    "end_date": "2024-06-15",
+    "description": "Wind: variance drops to ~8% CV (vs normal ~81%)",
+    "should_flag": true
+  },
+  {
+    "plant_id": "EG_03435",
+    "plant_name": "Tihitwa wind farm",
+    "fuel_type": "Wind",
+    "anomaly_type": "step_jump",
+    "start_date": "2024-05-01",
+    "end_date": "2024-07-15",
+    "description": "Wind: output jumps +45% above seasonal baseline",
+    "should_flag": true
+  },
+  {
+    "plant_id": "EG_03720",
+    "plant_name": "Obra hydroelectric plant",
+    "fuel_type": "Hydro",
+    "anomaly_type": "impossible_consistency",
+    "start_date": "2024-07-01",
+    "end_date": "2024-09-01",
+    "description": "Hydro: identical output for 5-7 consecutive days, repeating",
+    "should_flag": true
+  },
+  {
+    "plant_id": "EG_03725",
+    "plant_name": "Poringalkuthu hydroelectric plant",
+    "fuel_type": "Hydro",
+    "anomaly_type": "hard_negative",
+    "start_date": "2024-08-01",
+    "end_date": "2024-08-14",
+    "description": "Hydro: legitimate maintenance gap \u2014 should NOT be flagged",
+    "should_flag": false
+  },
+  {
+    "plant_id": "EG_03920",
+    "plant_name": "GM Sugars power station",
+    "fuel_type": "Biomass",
+    "anomaly_type": "impossible_consistency",
+    "start_date": "2024-04-01",
+    "end_date": "2024-06-01",
+    "description": "Biomass: identical output for 5-7 consecutive days, repeating",
+    "should_flag": true
+  },
+  {
+    "plant_id": "EG_03921",
+    "plant_name": "Gowthami Biomass power plant",
+    "fuel_type": "Biomass",
+    "anomaly_type": "hard_negative",
+    "start_date": "2024-05-01",
+    "end_date": "2024-05-14",
+    "description": "Biomass: legitimate fuel supply interruption \u2014 should NOT be flagged",
+    "should_flag": false
+  }
+]

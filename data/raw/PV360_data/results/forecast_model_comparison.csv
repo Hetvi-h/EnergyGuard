@@ -1,0 +1,5 @@
+model,RMSE_kWh,MAE_kWh,R2
+Persistence,5.0602,3.6872,-0.7733
+Linear,2.9826,2.1519,0.3839
+RandomForest,3.2133,2.3465,0.285
+GradBoost,3.0888,2.25,0.3393

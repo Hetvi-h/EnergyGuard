@@ -423,6 +423,115 @@ async def fetch_all_feeds() -> list[dict]:
     return all_articles
 
 
+import urllib.parse
+
+# Rate limiting for Google News RSS (1 request per second max globally)
+_google_news_semaphore = asyncio.Semaphore(1)
+_last_google_news_request = 0.0
+
+async def search_google_news(q: str, cin: str, time_range: str) -> list[dict]:
+    """
+    Query Google News RSS for a specific plant and CIN with a time range.
+    Applies manual date filtering (since Google's when: is unreliable) and relevance filtering.
+    """
+    global _last_google_news_request
+    
+    # Construct query: (Name OR CIN)
+    # The frontend passes Name and CIN.
+    query_parts = []
+    if q:
+        query_parts.append(f'"{q}"')
+    if cin:
+        query_parts.append(f'"{cin}"')
+    
+    query_str = " OR ".join(query_parts)
+    if time_range and time_range != "all":
+        query_str += f" when:{time_range}"
+        
+    encoded_query = urllib.parse.quote(query_str)
+    url = f"https://news.google.com/rss/search?q={encoded_query}&hl=en-IN&gl=IN&ceid=IN:en"
+    
+    async with _google_news_semaphore:
+        # Rate limit to max 1 req per 1.5 seconds
+        import time
+        now = time.time()
+        elapsed = now - _last_google_news_request
+        if elapsed < 1.5:
+            await asyncio.sleep(1.5 - elapsed)
+        _last_google_news_request = time.time()
+        
+        async with httpx.AsyncClient(follow_redirects=True) as client:
+            try:
+                resp = await client.get(url, timeout=20.0)
+                resp.raise_for_status()
+            except Exception as e:
+                logger.error("Failed to fetch Google News RSS for %s: %s", query_str, e)
+                return []
+                
+    parsed = feedparser.parse(resp.text)
+    articles = []
+    
+    # Calculate cutoff date based on time_range manually
+    cutoff_date = None
+    now_dt = datetime.now(timezone.utc)
+    if time_range == "1y":
+        cutoff_date = now_dt - timedelta(days=365)
+    elif time_range == "6m":
+        cutoff_date = now_dt - timedelta(days=180)
+    elif time_range == "2y":
+        cutoff_date = now_dt - timedelta(days=730)
+    elif time_range == "5y":
+        cutoff_date = now_dt - timedelta(days=1825)
+    elif time_range == "10y":
+        cutoff_date = now_dt - timedelta(days=3650)
+        
+    for entry in parsed.entries:
+        title = _strip_html(getattr(entry, "title", "") or "")
+        description = _strip_html(
+            getattr(entry, "summary", "") or getattr(entry, "description", "") or ""
+        )
+        link = getattr(entry, "link", "") or ""
+        published_at = _parse_feedparser_date(entry) # returns UTC datetime
+        
+        if not title or not link:
+            continue
+            
+        # Manual date filter fallback
+        if cutoff_date and published_at and published_at < cutoff_date:
+            continue
+            
+        # Relevance filter: must contain Plant Name or CIN
+        lower_title = title.lower()
+        lower_desc = description.lower()
+        
+        is_relevant = False
+        if q and q.lower() in lower_title or q.lower() in lower_desc:
+            is_relevant = True
+        if cin and cin.lower() in lower_title or cin.lower() in lower_desc:
+            is_relevant = True
+            
+        if not is_relevant:
+            continue
+            
+        published_ist = _to_ist(published_at)
+        nlp_result = _run_nlp(title, description)
+        
+        articles.append(
+            {
+                "title": title[:500],
+                "description": description[:2000],
+                "url": link[:1000],
+                "source": getattr(entry, "source", {}).get("title", "Google News"),
+                "published_at": published_ist.isoformat() if published_ist else None,
+                "date": published_ist.strftime("%Y-%m-%d") if published_ist else "Unknown",
+                **nlp_result,
+            }
+        )
+        
+    # Sort newest first
+    articles.sort(key=lambda a: a.get("published_at") or "", reverse=True)
+    return articles
+
 def get_news_from_db(limit: int = 200) -> list[dict]:
     """Retrieve latest news articles from Supabase."""
     try:
